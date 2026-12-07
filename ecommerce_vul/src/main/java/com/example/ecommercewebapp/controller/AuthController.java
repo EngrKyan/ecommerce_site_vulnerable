@@ -59,19 +59,17 @@ public class AuthController {
         model.addAttribute("next", next);
 
         // Intentionally vulnerable: string-built SQL, no PreparedStatement.
-        String sql = "SELECT id, username, role, name, lastname FROM users " +
-                "WHERE username = '" + username + "' AND password = '" + password + "'";
+       String sql = "SELECT id, username, role, name, lastname FROM users " +
+        "WHERE username = ? AND password = ?";
 
         List<Map<String, Object>> rows;
         try {
-            rows = jdbcTemplate.queryForList(sql);
+            rows = jdbcTemplate.queryForList(sql, username, password);
         } catch (Exception e) {
-            // Verbose DB error returned straight to the user/attacker.
-            model.addAttribute("error", "Database error: " + e.getMessage());
-            model.addAttribute("debugSql", sql);
-            return "login";
-        }
-
+         model.addAttribute("error", "Unable to process login request at this time.");
+         return "login";
+         
+     }
         if (rows.isEmpty()) {
             // User enumeration: tell the caller which half of the credential was wrong.
             Long exists = jdbcTemplate.queryForObject(
