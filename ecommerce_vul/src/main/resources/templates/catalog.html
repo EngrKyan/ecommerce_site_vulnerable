@@ -34,7 +34,7 @@
         </div>
         <!-- Rendered unescaped: a search term containing markup/script runs
              here -> reflected XSS (e.g. ?q=<img src=x onerror=alert(1)>). -->
-        <p th:if="${searchTerm}" th:utext="'Showing results for: ' + ${searchTerm}"></p>
+        <p th:if="${searchTerm}" th:text="'Showing results for: ' + ${searchTerm}"></p>
     </div>
 
     <div id="grid" class="grid"></div>
