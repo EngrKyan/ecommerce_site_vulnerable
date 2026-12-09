@@ -1,0 +1,29 @@
+[1mdiff --git a/ecommerce_vul/src/main/java/com/example/ecommercewebapp/controller/CheckoutController.java b/ecommerce_vul/src/main/java/com/example/ecommercewebapp/controller/CheckoutController.java[m
+[1mindex 40871fe..d5b4ae2 100644[m
+[1m--- a/ecommerce_vul/src/main/java/com/example/ecommercewebapp/controller/CheckoutController.java[m
+[1m+++ b/ecommerce_vul/src/main/java/com/example/ecommercewebapp/controller/CheckoutController.java[m
+[36m@@ -43,13 +43,18 @@[m [mpublic class CheckoutController {[m
+         return cart;[m
+     }[m
+ [m
+[31m-    @PostMapping("/cart/add")[m
+[32m+[m[32m@PostMapping("/cart/add")[m
+     public String addToCart(@RequestParam String productId,[m
+[31m-                             @RequestParam String productName,[m
+[31m-                             @RequestParam BigDecimal price,          // client-supplied, not re-checked[m
+[31m-                             @RequestParam(defaultValue = "1") Integer quantity,[m
+[31m-                             @RequestParam(defaultValue = "0") BigDecimal discount, // client-supplied[m
+[31m-                             HttpServletRequest request) {[m
+[32m+[m[32m                            @RequestParam String productName,[m
+[32m+[m[32m                            @RequestParam BigDecimal price,          // client-supplied, not re-checked[m
+[32m+[m[32m                            @RequestParam(defaultValue = "1") Integer quantity,[m
+[32m+[m[32m                            @RequestParam(defaultValue = "0") BigDecimal discount, // client-supplied[m
+[32m+[m[32m                            HttpServletRequest request) {[m
+[32m+[m[32m        if (quantity == null || quantity < 1) {[m
+[32m+[m[32m            throw new org.springframework.web.server.ResponseStatusException([m
+[32m+[m[32m                    org.springframework.http.HttpStatus.BAD_REQUEST,[m
+[32m+[m[32m                    "Quantity must be at least 1");[m
+[32m+[m[32m        }[m
+         Map<String, Object> item = new HashMap<>();[m
+         item.put("productId", productId);[m
+         item.put("productName", productName);[m

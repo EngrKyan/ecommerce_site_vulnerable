@@ -43,13 +43,18 @@ public class CheckoutController {
         return cart;
     }
 
-    @PostMapping("/cart/add")
+@PostMapping("/cart/add")
     public String addToCart(@RequestParam String productId,
-                             @RequestParam String productName,
-                             @RequestParam BigDecimal price,          // client-supplied, not re-checked
-                             @RequestParam(defaultValue = "1") Integer quantity,
-                             @RequestParam(defaultValue = "0") BigDecimal discount, // client-supplied
-                             HttpServletRequest request) {
+                            @RequestParam String productName,
+                            @RequestParam BigDecimal price,          // client-supplied, not re-checked
+                            @RequestParam(defaultValue = "1") Integer quantity,
+                            @RequestParam(defaultValue = "0") BigDecimal discount, // client-supplied
+                            HttpServletRequest request) {
+        if (quantity == null || quantity < 1) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.BAD_REQUEST,
+                    "Quantity must be at least 1");
+        }
         Map<String, Object> item = new HashMap<>();
         item.put("productId", productId);
         item.put("productName", productName);
